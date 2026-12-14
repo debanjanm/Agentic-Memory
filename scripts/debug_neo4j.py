@@ -21,7 +21,7 @@ async def main() -> None:
     print("── Loaded Neo4j settings ──────────────────────────")
     print(f"  NEO4J_URI      : {settings.neo4j_uri}")
     print(f"  NEO4J_USER     : {settings.neo4j_user!r}")
-    print(f"  NEO4J_PASSWORD : {'*' * len(settings.neo4j_password)} ({len(settings.neo4j_password)} chars)")
+    print(f"  NEO4J_PASSWORD : {'*' * len(settings.neo4j_password.get_secret_value())} ({len(settings.neo4j_password.get_secret_value())} chars)")
     print(f"  NEO4J_DATABASE : {settings.neo4j_database!r}")
     print()
 
@@ -30,7 +30,7 @@ async def main() -> None:
 
     driver = AsyncGraphDatabase.driver(
         settings.neo4j_uri,
-        auth=(settings.neo4j_user, settings.neo4j_password),
+        auth=(settings.neo4j_user, settings.neo4j_password.get_secret_value()),
     )
     try:
         await driver.verify_connectivity()
