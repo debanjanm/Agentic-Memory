@@ -1,5 +1,7 @@
 # 🧠 Remembrane
 
+[![CI](https://github.com/debanjanm/Agentic-Memory/actions/workflows/ci.yml/badge.svg)](https://github.com/debanjanm/Agentic-Memory/actions/workflows/ci.yml)
+
 **Production-ready AI agents with scalable long-term memory.**  
 Implements the [Mem0](https://arxiv.org/abs/2504.19413) memory architecture: Extract → Search → Update → Store, with a hybrid ChromaDB + Neo4j backend and an OpenRouter LLM.
 
@@ -239,6 +241,8 @@ Agentic-Memory/
 ├── scripts/                     # setup_db.py, seed_data.py, debug helpers
 ├── tests/                       # unit/, integration/, e2e/
 ├── evals/                       # extraction.py + data/extraction.jsonl (needs OPENROUTER_API_KEY)
+├── examples/                    # store.py (offline), extract.py (needs OPENROUTER_API_KEY)
+├── nbs/                         # notebooks: store, extraction, extraction eval
 ├── docs/PLANNER.md              # Phase-by-phase feature roadmap
 ├── .env.example                 # Template — copy to .env and fill in
 └── pyproject.toml               # Dependencies + tooling config

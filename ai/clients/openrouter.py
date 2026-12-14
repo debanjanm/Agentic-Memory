@@ -51,7 +51,7 @@ class OpenRouterClient:
         self._settings = settings
         self._base_url = settings.openrouter_base_url.rstrip("/")
 
-        api_key = settings.openrouter_api_key.strip()
+        api_key = settings.openrouter_api_key.get_secret_value().strip()
         if not api_key:
             raise OpenRouterError(
                 "OPENROUTER_API_KEY is not set. "

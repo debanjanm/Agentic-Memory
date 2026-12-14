@@ -5,6 +5,7 @@ via the app lifespan and accessed here via module-level singletons.
 """
 from __future__ import annotations
 
+import secrets
 from typing import Annotated, Optional
 
 from fastapi import Depends, HTTPException, Header, status
@@ -76,7 +77,7 @@ async def verify_api_key(
     """Optional API key authentication gate."""
     if not settings.api_key_auth_enabled:
         return
-    if x_api_key != settings.api_key:
+    if not x_api_key or not secrets.compare_digest(x_api_key, settings.api_key.get_secret_value()):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid or missing X-API-Key header",

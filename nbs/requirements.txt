@@ -1,0 +1,6 @@
+# Extra packages for the notebooks, on top of the app's own dependencies.
+# Install the app first (uv sync --all-extras), then:
+jupyterlab
+ipykernel
+python-dotenv
+pandas
