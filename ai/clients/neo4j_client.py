@@ -44,7 +44,7 @@ class Neo4jGraphStore:
         )
         self._driver = AsyncGraphDatabase.driver(
             self._settings.neo4j_uri,
-            auth=(self._settings.neo4j_user, self._settings.neo4j_password),
+            auth=(self._settings.neo4j_user, self._settings.neo4j_password.get_secret_value()),
             max_connection_pool_size=50,
         )
         try:
