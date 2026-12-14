@@ -191,11 +191,14 @@ class ChromaMemoryStore:
         )
         if not results["ids"]:
             return None
+        # embeddings come back as numpy arrays: no truthiness checks on them
+        raw = results.get("embeddings")
+        embedding = list(raw[0]) if raw is not None and len(raw) else None
         return _chroma_doc_to_memory(
             results["ids"][0],
             results["documents"][0],
             results["metadatas"][0],
-            (results.get("embeddings") or [[]])[0] or None,
+            embedding,
         )
 
     def get_all(self, scope: MemoryScope) -> list[Memory]:
